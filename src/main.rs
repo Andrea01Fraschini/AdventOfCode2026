@@ -1,5 +1,6 @@
 mod day_1;
 mod day_2;
+mod day_3;
 
 fn main(){
     println!("Day 1\n\tpart 1: {}", day_1::part_1::solve(1));
@@ -7,4 +8,7 @@ fn main(){
 
     println!("Day 2\n\tpart 1: {}", day_2::part_1::solve());
     println!("\tpart 2: {}", day_2::part_2::solve());
+
+    println!("Day 3\n\tpart 1: {}", day_3::part_1::solve());
+    // println!("\tpart 2: {}", day_3::part_2::solve());
 }
