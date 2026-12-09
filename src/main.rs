@@ -10,5 +10,5 @@ fn main(){
     println!("\tpart 2: {}", day_2::part_2::solve());
 
     println!("Day 3\n\tpart 1: {}", day_3::part_1::solve());
-    // println!("\tpart 2: {}", day_3::part_2::solve());
+    println!("\tpart 2: {}", day_3::part_2::solve());
 }
