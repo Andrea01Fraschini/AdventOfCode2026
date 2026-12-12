@@ -79,7 +79,7 @@ impl Instr{
 
 const MAX_INSTR: usize = 3;
 
-pub fn solve() -> usize {
+pub fn solve(is_part_2: bool) -> usize {
     let file = read_to_string("src/day_5/input.txt").expect("Failed to read input file");
     let content = file.trim();
 
@@ -91,13 +91,26 @@ pub fn solve() -> usize {
 
     let mut frontier = vec![0usize];
 
-    for step in 1..=MAX_INSTR{
+    // If we're in part 2 then there's no limit to the instrcutions length
+    let loop_limit = if is_part_2 {None} else {Some(MAX_INSTR)};
+
+    for step in 1..{
+        if loop_limit.is_some_and(|x| step > x){
+            break;
+        }
+
         let mut next_frontier = Vec::new();
 
         for value in &frontier{
             for instr in &available_instructions{
                 let next_value = instr.apply(value);
                 
+                // If next value is more than 4 digits 
+                // and we're in part 2, skip it
+                if next_value > 9999 && is_part_2{
+                    continue;
+                }
+
                 // if entry is empty, then it's the first time we reach this value
                 // and since we're doing BFS, it's for sure the shortest path, so we insert.
                 if let Entry::Vacant(entry) = steps_per_value.entry(next_value){
