@@ -14,15 +14,15 @@ pub fn populate_grid(content: &str) -> (usize, Vec<bool>){
     (grid_size, grid)
 }
 
-pub fn read_elem(grid: &Vec<bool>, grid_size: usize, x: usize, y: usize) -> bool {
+pub fn read_elem(grid: &[bool], grid_size: usize, x: usize, y: usize) -> bool {
     let index = y*grid_size + x;
     grid.get(index).copied().unwrap_or(false)
 }
 
-pub fn is_square(grid: &Vec<bool>, grid_size: usize, x: usize, y: usize, side_size: usize) -> bool{
-    read_elem(&grid, grid_size, x+side_size, y)
-    && read_elem(&grid, grid_size, x, y+side_size)
-    && read_elem(&grid, grid_size, x+side_size, y+side_size)
+pub fn is_square(grid: &[bool], grid_size: usize, x: usize, y: usize, side_size: usize) -> bool{
+    read_elem(grid, grid_size, x+side_size, y)
+    && read_elem(grid, grid_size, x, y+side_size)
+    && read_elem(grid, grid_size, x+side_size, y+side_size)
 }
 
 pub fn solve() -> usize {

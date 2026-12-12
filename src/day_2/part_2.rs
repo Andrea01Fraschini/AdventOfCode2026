@@ -27,7 +27,5 @@ pub fn solve() -> usize {
 
     let str_program = &String::from_iter(reordered_program);
 
-    let distance = get_program_distance(str_program, Some(step_map));
-    
-    distance
+    get_program_distance(str_program, Some(step_map))
 }

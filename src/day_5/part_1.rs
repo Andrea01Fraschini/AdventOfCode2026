@@ -32,18 +32,18 @@ impl Instr{
             "oct" => Some(Instr::Octal),
             "bksp" => Some(Instr::Backspace),
             _ => {
-                if s.starts_with('*'){
-                    let value: usize = s[1..].parse().ok()?;
+                if let Some(stripped) = s.strip_prefix('*'){
+                    let value: usize = stripped.parse().ok()?;
                     return Some(Instr::Multiply { value })
                 }
 
-                if s.starts_with('/'){
-                    let value: usize = s[1..].parse().ok()?;
+                if let Some(stripped) =  s.strip_prefix('/'){
+                    let value: usize = stripped.parse().ok()?;
                     return Some(Instr::Divide { value })
                 }
                 
                 let value: usize = s.parse().ok()?;
-                return Some(Instr::Append { value })
+                Some(Instr::Append { value })
             }
         }
     }

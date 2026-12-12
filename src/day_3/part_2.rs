@@ -2,10 +2,10 @@ use std::fs::read_to_string;
 
 use crate::day_3::part_1::{populate_grid, read_elem};
 
-pub fn is_rotated_square(grid: &Vec<bool>, grid_size: usize, x: usize, y: usize, side_size: usize, rotation: usize) -> bool{
-    read_elem(&grid, grid_size, x + side_size, y + rotation)
-    && read_elem(&grid, grid_size, x - rotation, y + side_size)
-    && read_elem(&grid, grid_size, x + side_size - rotation, y + side_size + rotation)
+pub fn is_rotated_square(grid: &[bool], grid_size: usize, x: usize, y: usize, side_size: usize, rotation: usize) -> bool{
+    read_elem(grid, grid_size, x + side_size, y + rotation)
+    && read_elem(grid, grid_size, x - rotation, y + side_size)
+    && read_elem(grid, grid_size, x + side_size - rotation, y + side_size + rotation)
 }
 
 pub fn solve() -> usize {
